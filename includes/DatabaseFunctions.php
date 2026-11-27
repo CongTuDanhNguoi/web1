@@ -1,191 +1,164 @@
 <?php
 
-/**
- * Execute a SQL query
- */
 function query($pdo, $sql, $parameters = [])
 {
     $query = $pdo->prepare($sql);
     $query->execute($parameters);
-
     return $query;
 }
 
-
-/**
- * Get all posts
- */
 function allPosts($pdo)
 {
     $sql = "SELECT
                 posts.id,
                 posts.title,
                 posts.content,
+                posts.image,
                 users.username,
                 modules.module_name,
                 posts.user_id,
                 posts.module_id
             FROM posts
-            JOIN users
-                ON posts.user_id = users.id
-            JOIN modules
-                ON posts.module_id = modules.id
+            JOIN users ON posts.user_id = users.id
+            JOIN modules ON posts.module_id = modules.id
             ORDER BY posts.id DESC";
 
     return query($pdo, $sql);
 }
 
-
-/**
- * Get one post by ID
- */
 function getPost($pdo, $id)
 {
-    $sql = "SELECT *
-            FROM posts
-            WHERE id = :id";
-
-    $post = query($pdo, $sql,
-    [
-        'id' => $id
-    ]);
-
+    $sql = "SELECT * FROM posts WHERE id = :id";
+    $post = query($pdo, $sql, ['id' => $id]);
     return $post->fetch();
 }
 
-
-/**
- * Insert new post
- */
-function insertPost($pdo, $title, $content, $user, $module)
+function deleteMessage($pdo, $id, $receiver_id)
 {
-    $sql = "INSERT INTO posts
-            SET
-                title = :title,
-                content = :content,
-                user_id = :user,
-                module_id = :module";
-
-    query($pdo, $sql,
-    [
-        'title' => $title,
-        'content' => $content,
-        'user' => $user,
-        'module' => $module
+    $sql = "DELETE FROM messages WHERE id = :id AND receiver_id = :receiver_id";
+    query($pdo, $sql, [
+        'id' => $id,
+        'receiver_id' => $receiver_id
     ]);
 }
 
+function insertPost($pdo, $title, $content, $image, $user_id, $module_id)
+{
+    $sql = "INSERT INTO posts (title, content, image, user_id, module_id)
+            VALUES (:title, :content, :image, :user_id, :module_id)";
 
-/**
- * Update existing post
- */
-function updatePost($pdo, $id, $title, $content, $user, $module)
+    query($pdo, $sql, [
+        'title' => $title,
+        'content' => $content,
+        'image' => $image,
+        'user_id' => $user_id,
+        'module_id' => $module_id
+    ]);
+}
+
+function updatePost($pdo, $id, $title, $content, $image, $user_id, $module_id)
 {
     $sql = "UPDATE posts
             SET
                 title = :title,
                 content = :content,
-                user_id = :user,
-                module_id = :module
+                image = :image,
+                user_id = :user_id,
+                module_id = :module_id
             WHERE id = :id";
 
-    query($pdo, $sql,
-    [
+    query($pdo, $sql, [
         'id' => $id,
         'title' => $title,
         'content' => $content,
-        'user' => $user,
-        'module' => $module
+        'image' => $image,
+        'user_id' => $user_id,
+        'module_id' => $module_id
     ]);
 }
 
-
-/**
- * Delete post
- */
 function deletePost($pdo, $id)
 {
-    $sql = "DELETE FROM posts
-            WHERE id = :id";
-
-    query($pdo, $sql,
-    [
-        'id' => $id
-    ]);
+    $sql = "DELETE FROM posts WHERE id = :id";
+    query($pdo, $sql, ['id' => $id]);
 }
 
-
-/**
- * Get all users
- */
 function allUsers($pdo)
 {
-    $sql = "SELECT *
-            FROM users
-            ORDER BY username";
-
-    return query($pdo, $sql);
+    $sql = "SELECT * FROM users";
+    return query($pdo, $sql)->fetchAll();
 }
 
-
-/**
- * Get all modules
- */
-function allModules($pdo)
-{
-    $sql = "SELECT *
-            FROM modules
-            ORDER BY module_name";
-
-    return query($pdo, $sql);
-}
-
-
-/**
- * Get one user
- */
 function getUser($pdo, $id)
 {
-    $sql = "SELECT *
-            FROM users
-            WHERE id = :id";
-
-    $user = query($pdo, $sql,
-    [
-        'id' => $id
-    ]);
-
+    $sql = "SELECT * FROM users WHERE id = :id";
+    $user = query($pdo, $sql, ['id' => $id]);
     return $user->fetch();
 }
 
+function insertUser($pdo, $username, $email)
+{
+    $sql = "INSERT INTO users SET username = :username, email = :email";
 
-/**
- * Get one module
- */
+    query($pdo, $sql, [
+        'username' => $username,
+        'email' => $email
+    ]);
+}
+
+function updateUser($pdo, $id, $username, $email)
+{
+    $sql = "UPDATE users SET username = :username, email = :email WHERE id = :id";
+
+    query($pdo, $sql, [
+        'id' => $id,
+        'username' => $username,
+        'email' => $email
+    ]);
+}
+
+function deleteUser($pdo, $id)
+{
+    $sql = "DELETE FROM users WHERE id = :id";
+    query($pdo, $sql, ['id' => $id]);
+}
+
+function allModules($pdo)
+{
+    $sql = "SELECT * FROM modules";
+    return query($pdo, $sql)->fetchAll();
+}
+
 function getModule($pdo, $id)
 {
-    $sql = "SELECT *
-            FROM modules
-            WHERE id = :id";
-
-    $module = query($pdo, $sql,
-    [
-        'id' => $id
-    ]);
-
+    $sql = "SELECT * FROM modules WHERE id = :id";
+    $module = query($pdo, $sql, ['id' => $id]);
     return $module->fetch();
 }
 
-
-/**
- * Count total posts
- */
-function totalPosts($pdo)
+function insertModule($pdo, $module_name)
 {
-    $sql = "SELECT COUNT(*) AS total
-            FROM posts";
+    $sql = "INSERT INTO modules SET module_name = :module_name";
 
-    $result = query($pdo, $sql);
-
-    return $result->fetch()['total'];
+    query($pdo, $sql, [
+        'module_name' => $module_name
+    ]);
 }
+
+function updateModule($pdo, $id, $module_name)
+{
+    $sql = "UPDATE modules SET module_name = :module_name WHERE id = :id";
+
+    query($pdo, $sql, [
+        'id' => $id,
+        'module_name' => $module_name
+    ]);
+}
+
+function deleteModule($pdo, $id)
+{
+    $sql = "DELETE FROM modules WHERE id = :id";
+    query($pdo, $sql, ['id' => $id]);
+}
+
+?>

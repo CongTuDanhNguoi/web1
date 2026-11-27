@@ -214,10 +214,7 @@ footer{
     margin-bottom:20px;
 }
 
-/* ========================= */
-/* POSTS */
-/* ========================= */
-
+/* Khung ngoài cùng của bài viết */
 .post {
     background: #fff;
     border: 1px solid #dcdcdc;
@@ -225,21 +222,31 @@ footer{
     border-radius: 6px;
     padding: 20px;
     margin-bottom: 20px;
+    
+    /* Thiết lập Flexbox để chia làm 2 cột: Trái (chữ) - Phải (hình) */
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Căn giữa theo chiều dọc. Có thể đổi thành flex-start nếu muốn hình nằm sát mép trên */
+    gap: 20px; /* Tạo khoảng cách an toàn không cho chữ đè vào hình */
 }
 
-.post h3 {
-    color: #1F4E79;
-    margin-bottom: 10px;
+/* Cột bên trái: Chiếm toàn bộ không gian trống còn lại */
+.post-content {
+    flex: 1;
 }
 
-.post p {
-    margin: 10px 0;
-    line-height: 1.6;
+/* Cột bên phải: Cố định không gian cho hình ảnh */
+.post-image {
+    width: 120px; /* Chiều rộng khung chứa hình, bạn có thể chỉnh to/nhỏ tùy ý */
+    flex-shrink: 0; /* Ngăn không cho khung hình bị ép móp méo khi màn hình nhỏ */
+    text-align: right;
 }
 
-.post .info {
-    color: #666;
-    font-size: 14px;
+.post-image img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
 }
 
 .action {
@@ -266,4 +273,180 @@ footer{
 
 .action a:hover {
     opacity: 0.85;
+}
+
+/* ========================= */
+/* ADD POST BUTTON */
+/* ========================= */
+
+.add_post {
+    margin-bottom: 20px;
+}
+
+.add-btn {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #28a745;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    background-color: #218838;
+}
+
+/* =========================================
+   TRANG CHỦ (HOME PAGE) - HERO SECTION
+   ========================================= */
+.hero-section {
+    background: linear-gradient(135deg, #002147 0%, #004b9c 100%);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 25px rgba(0, 33, 71, 0.2);
+}
+
+.hero-content h2 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.hero-content p {
+    font-size: 1.2em;
+    margin-bottom: 35px;
+    opacity: 0.95;
+}
+
+.hero-buttons a {
+    display: inline-block;
+    padding: 12px 30px;
+    margin: 0 10px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+/* Nút bấm chính */
+.btn-primary {
+    background-color: #ffffff;
+    color: #002147;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-3px); /* Hiệu ứng nảy lên */
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
+}
+
+/* Nút bấm phụ */
+.btn-secondary {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+
+.btn-secondary:hover {
+    background-color: #ffffff;
+    color: #002147;
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   TRANG CHỦ - FEATURE CARDS (THẺ TÍNH NĂNG)
+   ========================================= */
+.features-section {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.feature-card {
+    background: #ffffff;
+    padding: 30px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    flex: 1; /* Chia đều không gian cho 3 thẻ */
+    text-align: center;
+    border-top: 5px solid #002147;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+.feature-card h3 {
+    color: #002147;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+}
+
+.feature-card p {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Kích thước màn hình nhỏ (Điện thoại) */
+@media (max-width: 768px) {
+    .features-section {
+        flex-direction: column; /* Xếp dọc các thẻ khi xem trên điện thoại */
+    }
+}
+
+/* ========================= */
+/* DROPDOWN MENU NAVBAR */
+/* ========================= */
+
+/* Thiết lập cho thẻ li chứa menu con */
+nav li.dropdown-container {
+    position: relative;
+}
+
+/* Ẩn menu con và định dạng nó hiển thị theo dạng cột dọc */
+nav li.dropdown-container .dropdown-menu {
+    display: none !important; /* Buộc ẩn đi mặc định */
+    position: absolute;
+    top: 100%; /* Nằm ngay bên dưới chữ Contact */
+    left: 0;
+    background: #2F5597;
+    list-style: none;
+    min-width: 160px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    z-index: 999;
+    flex-direction: column; /* Đảm bảo các mục xếp dọc */
+}
+
+/* Ép các mục con bên trong không bị ảnh hưởng bởi flex của menu chính */
+nav li.dropdown-container .dropdown-menu li {
+    display: block !important;
+    width: 100%;
+    text-align: left;
+}
+
+nav li.dropdown-container .dropdown-menu a {
+    padding: 12px 15px;
+    white-space: nowrap;
+    display: block;
+}
+
+nav li.dropdown-container .dropdown-menu a:hover {
+    background: #1F4E79;
+}
+
+/* Khi rê chuột vào thẻ chứa Contact thì hiện menu con dọc xuống */
+nav li.dropdown-container:hover .dropdown-menu {
+    display: block !important;
 }

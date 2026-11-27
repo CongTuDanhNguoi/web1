@@ -1,5 +1,5 @@
 <?php
-
+session_start();
 ob_start();
 
 include '../includes/DatabaseConnection.php';
@@ -8,6 +8,7 @@ $sql = "SELECT
             posts.id,
             posts.title,
             posts.content,
+            posts.image, 
             users.username,
             modules.module_name
         FROM posts
